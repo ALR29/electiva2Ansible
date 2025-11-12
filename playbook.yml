@@ -1,0 +1,39 @@
+---
+- hosts: servidores
+  become: yes
+  tasks:
+    - name: 1. Actualizar el caché de paquetes de APT
+      ansible.builtin.apt:
+        update_cache: yes
+      tags:
+        - apt
+
+    - name: 2. Crear el usuario 'itla'
+      ansible.builtin.user:
+        name: itla
+        state: present
+        create_home: yes
+        shell: /bin/bash
+
+    - name: 3. Crear una carpeta llamada 'app'
+      ansible.builtin.file:
+        path: /app
+        state: directory
+        mode: '0755'
+
+    - name: 4. Crear un archivo hola.txt en la carpeta app
+      ansible.builtin.copy:
+        content: "Este archivo fue creado por Ansible."
+        dest: /app/hola.txt
+        owner: ansible
+        group: ansible
+        mode: '0644'
+
+    - name: 5. Instalar 'cowsay' y 'htop'
+      ansible.builtin.apt:
+        name:
+          - cowsay
+          - htop
+        state: present
+      tags:
+        - apt

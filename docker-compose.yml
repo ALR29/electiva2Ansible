@@ -1,0 +1,51 @@
+networks:
+  ansible_net:
+    driver: bridge
+
+services:
+
+  server1:
+    build: .
+    container_name: server1
+    hostname: server1
+    # Esta línea es la corrección clave:
+    ports:
+      - "2201:22" # Mapea el puerto 2201 de Windows al 22 del contenedor
+    networks:
+      - ansible_net
+
+  server2:
+    build: .
+    container_name: server2
+    hostname: server2
+    ports:
+      - "2202:22" # Mapea el puerto 2202 de Windows al 22 del contenedor
+    networks:
+      - ansible_net
+
+  server3:
+    build: .
+    container_name: server3
+    hostname: server3
+    ports:
+      - "2203:22" # Mapea el puerto 2203 de Windows al 22 del contenedor
+    networks:
+      - ansible_net
+
+  server4:
+    build: .
+    container_name: server4
+    hostname: server4
+    ports:
+      - "2204:22" # Mapea el puerto 2204 de Windows al 22 del contenedor
+    networks:
+      - ansible_net
+
+  server5:
+    build: .
+    container_name: server5
+    hostname: server5
+    ports:
+      - "2205:22" # Mapea el puerto 2205 de Windows al 22 del contenedor
+    networks:
+      - ansible_net
